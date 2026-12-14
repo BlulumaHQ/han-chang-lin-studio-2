@@ -14,7 +14,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <HeroSlider heroArtworks={heroArtworks} />
+      <HeroSlider />
 
       {/* STATEMENT — editorial: huge type, right-aligned on desktop */}
       <section className="px-6 md:px-16 lg:px-24 py-36 md:py-52">
