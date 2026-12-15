@@ -13,9 +13,10 @@ import emitFlow1109 from "@/assets/emit-flow-1109.webp";
 import emitFlow1803 from "@/assets/emit-flow-1803.webp";
 import emitFlow1301 from "@/assets/emit-flow-1301.webp";
 
-// Header (64px / 80px) is transparent over the hero on the home page.
+// Header (64px mobile / 80px md+) is transparent over the hero, so its height is added to each target:
+// phone max(440,min(560,100svh−64−120))+64, tablet min(70svh,640)+80, laptop/desktop max(460,min(80svh,750,100svh−80−64))+80.
 const HERO_H =
-  "h-[max(500px,min(600px,calc(100svh-80px)))] md:h-[min(72svh,660px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-70px)))]";
+  "h-[max(504px,min(624px,calc(100svh-120px)))] md:h-[min(calc(70svh+80px),720px)] lg:h-[max(540px,min(calc(80svh+80px),830px,calc(100svh-64px)))]";
 
 const btnSolid =
   "inline-flex items-center justify-center h-11 px-7 font-sans text-[10px] tracking-[0.3em] uppercase bg-white text-[#2E3238] hover:bg-white/85 transition-colors";
@@ -79,7 +80,7 @@ function TiltStack() {
             <img
               src={a.src}
               alt=""
-              className="block h-[clamp(120px,24svh,300px)] w-auto max-w-none border-[6px] border-[#F7F5F0] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]"
+              className="block h-[clamp(96px,18svh,300px)] md:h-[clamp(120px,16svh,300px)] lg:h-[clamp(120px,24svh,300px)] w-auto max-w-none border-[6px] border-[#F7F5F0] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]"
             />
           </div>
         ))}
@@ -90,13 +91,13 @@ function TiltStack() {
 
 function Intro() {
   return (
-    <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[minmax(150px,38%)_1fr] gap-2 px-6 pb-16 pt-20 md:px-16 md:pt-24 lg:grid-cols-[1fr_1.05fr] lg:grid-rows-1 lg:items-center lg:gap-10 lg:px-24">
+    <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[minmax(110px,32%)_1fr] gap-2 px-6 pb-16 pt-[76px] md:px-16 md:pt-24 lg:grid-cols-[1fr_1.05fr] lg:grid-rows-1 lg:items-center lg:gap-10 lg:px-24">
       <div className="lg:order-2 h-full min-h-0">
         <TiltStack />
       </div>
       <div className="self-end lg:order-1 lg:self-center">
         <p data-hero-in className="font-sans text-[10px] uppercase tracking-[0.5em] text-white/60">Taiwanese-Canadian Abstract Painter</p>
-        <h1 data-hero-title className="mt-4 font-serif font-light leading-[0.92] tracking-wide text-white text-[clamp(46px,min(7.5vw,12svh),112px)]">
+        <h1 data-hero-title className="mt-4 font-serif font-light leading-[0.92] tracking-wide text-white text-[clamp(40px,min(7.5vw,12svh),112px)]">
           John<br />Han-Chang<br />Lin
         </h1>
         <p data-hero-in className="mt-4 font-serif text-lg italic tracking-wider text-white/60 md:text-xl">林漢章 · Emit Flow, 2010–2025</p>
